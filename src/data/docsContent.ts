@@ -31,7 +31,7 @@ export const sections: DocSection[] = [
     content: [
       "O NeuroLeitor (BioData Reader) é uma plataforma de inteligência bioneural orientada à leitura multimodal: texto, imagem, áudio e documentos estruturados.",
       "O objetivo é unificar extração (OCR/ASR), compreensão (NLP), correção e saída acessível (texto limpo, síntese de voz e legendas visuais) em um único pipeline.",
-      "Este material serve como apostila de referência para criação, desenvolvimento e aprendizagem — do conceito histórico às fases de produto e aos padrões técnicos de leitura e imagem.",
+      "Este painel é o guia do produto NeuroLeitor: suficiente para estudar e usar este leitor. Não é a apostila completa DcsProducer®, que permanece interna.",
     ],
     bullets: [
       "Leitura inclusiva (dislexia, baixa visão, multilíngue)",
@@ -137,11 +137,11 @@ export const sections: DocSection[] = [
   },
   {
     id: "apostille",
-    title: "8. Apostila — guia de estudo",
+    title: "8. Guia do produto",
     icon: "GraduationCap",
     content: [
-      "Roteiro virtual e material para PDF/impressão.",
-      "Use o botão Exportar / imprimir apostila no painel Docs.",
+      "Roteiro deste leitor, para PDF ou impressão.",
+      "Suficiente como padrão do NeuroLeitor. Não é a apostila profissional completa do ecossistema.",
     ],
     bullets: [
       "Módulos A–F: conceitos, fases, leitura, imagem",
@@ -163,4 +163,4 @@ export const sections: DocSection[] = [
 ];
 
 export const apostilleTitle =
-  "Apostila NeuroLeitor — Leitura, Imagem e Desenvolvimento Multimodal";
+  "Guia NeuroLeitor — leitura e imagem (produto, não apostila completa)";

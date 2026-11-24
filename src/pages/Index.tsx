@@ -40,7 +40,7 @@ const tabs: {
   { value: "correction", label: "Reconhecimento", icon: ScanSearch, component: RecognitionCorrection },
   { value: "engine", label: "Motor Bioneural", icon: Network, component: BioneuralEngine },
   { value: "architecture", label: "Arquitetura", icon: Layers, component: ArchitecturePanel },
-  { value: "docs", label: "Docs & Apostila", icon: FileText, component: DocsPanel },
+  { value: "docs", label: "Guia do produto", icon: FileText, component: DocsPanel },
 ];
 
 export default function Index() {
@@ -104,7 +104,7 @@ export default function Index() {
 
       <footer className="border-t border-cyan-500/10 py-3 safe-bottom">
         <div className="mx-auto max-w-6xl px-3 flex flex-col sm:flex-row items-center justify-between gap-1 text-[10px] sm:text-xs text-zinc-600">
-          <p>© 2026 NeuroLeitor · Producer DCS · <span className="text-cyan-600">v0.6.1</span></p>
+          <p>© 2026 NeuroLeitor · DcsProducer® Creative Studio · <span className="text-cyan-600">v0.6.2</span></p>
           <p className="font-mono">PWA mobile · React · Vite</p>
         </div>
       </footer>

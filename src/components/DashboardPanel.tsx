@@ -20,8 +20,8 @@ const metrics = [
     border: "border-cyan-500/30",
   },
   {
-    label: "Precisão Neural",
-    value: "97,3%",
+    label: "Precisão neural",
+    value: "não medida",
     icon: Zap,
     color: "text-orange-400",
     border: "border-orange-500/30",

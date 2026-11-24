@@ -20,8 +20,8 @@ export default function DocsPanel() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-semibold text-cyan-300 font-display tracking-wide">Documentação & Apostila</h2>
-          <p className="text-sm text-zinc-400 mt-1">Histórico, processos, padrões de leitura/imagem e material de estudo</p>
+          <h2 className="text-xl font-semibold text-cyan-300 font-display tracking-wide">Guia do produto</h2>
+          <p className="text-sm text-zinc-400 mt-1">Estudo do NeuroLeitor. Não é a apostila completa DcsProducer®.</p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
           <Badge variant="secondary">Docs v{DOC_VERSION}</Badge>
@@ -95,8 +95,8 @@ export default function DocsPanel() {
           {section.id === "apostille" && (
             <div className="mt-4 rounded-xl border border-purple-500/30 bg-purple-500/5 p-4">
               <p className="text-sm font-medium text-purple-300 mb-1">{apostilleTitle}</p>
-              <p className="text-xs text-zinc-500 mb-3">Material virtual · v{DOC_VERSION} · imprimir → Salvar como PDF</p>
-              <Button size="sm" onClick={() => window.print()}><Printer className="h-3.5 w-3.5" /> Gerar apostila PDF</Button>
+              <p className="text-xs text-zinc-500 mb-3">Guia do produto · v{DOC_VERSION} · imprimir → Salvar como PDF. Não substitui a apostila interna.</p>
+              <Button size="sm" onClick={() => window.print()}><Printer className="h-3.5 w-3.5" /> Exportar guia PDF</Button>
             </div>
           )}
         </motion.div>

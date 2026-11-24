@@ -27,7 +27,6 @@ export default function BioneuralEngine() {
     activations: 0,
     latency: 12,
     throughput: 0,
-    accuracy: 97.4,
   });
 
   useEffect(() => {
@@ -121,7 +120,6 @@ export default function BioneuralEngine() {
           activations: Math.floor(80 + Math.random() * 40),
           latency: Math.floor(8 + Math.random() * 10),
           throughput: Math.floor(1200 + Math.random() * 400),
-          accuracy: +(96.5 + Math.random() * 2.5).toFixed(1),
         });
       }
 
@@ -186,8 +184,8 @@ export default function BioneuralEngine() {
           {
             icon: Brain,
             label: "Acurácia",
-            value: metrics.accuracy,
-            unit: "%",
+            value: "não medida",
+            unit: "",
             color: "text-pink-400",
           },
         ].map((m) => (
