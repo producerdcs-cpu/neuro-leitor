@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   Github,
   FileText,
+  Users,
 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import DashboardPanel from "@/components/DashboardPanel";
@@ -19,6 +20,7 @@ const RecognitionCorrection = lazy(() => import("@/components/RecognitionCorrect
 const BioneuralEngine = lazy(() => import("@/components/BioneuralEngine"));
 const ArchitecturePanel = lazy(() => import("@/components/ArchitecturePanel"));
 const DocsPanel = lazy(() => import("@/components/DocsPanel"));
+const SessionsPanel = lazy(() => import("@/components/SessionsPanel"));
 
 function TabFallback() {
   return (
@@ -37,6 +39,7 @@ const tabs: {
 }[] = [
   { value: "dashboard", label: "Painel Principal", icon: LayoutDashboard, component: DashboardPanel, eager: true },
   { value: "reader", label: "Leitor Multimodal", icon: BookOpen, component: MultimodalReader },
+  { value: "session", label: "Minha sessão", icon: Users, component: SessionsPanel },
   { value: "correction", label: "Reconhecimento", icon: ScanSearch, component: RecognitionCorrection },
   { value: "engine", label: "Motor Bioneural", icon: Network, component: BioneuralEngine },
   { value: "architecture", label: "Arquitetura", icon: Layers, component: ArchitecturePanel },
