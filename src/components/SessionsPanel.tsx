@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Users, RefreshCw, Trash2, Clock, FileStack } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { getApiUrl } from "@/services/api";
+import { getOwnSession, deleteOwnSession } from "@/services/api";
 
 interface SessionRow {
   id: string;
@@ -22,12 +22,10 @@ export default function SessionsPanel() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch(`${getApiUrl()}/api/sessions`);
-      if (!res.ok) throw new Error("API offline");
-      const data = await res.json();
-      setSessions(data.sessions || []);
+      const own = await getOwnSession();
+      setSessions(own ? [own] : []);
     } catch {
-      setError("Inicie o backend (cd server && npm run dev) para listar sessões.");
+      setError("Não foi possível carregar a sua sessão. Verifique a conexão com a API.");
       setSessions([]);
     } finally {
       setLoading(false);
@@ -38,7 +36,7 @@ export default function SessionsPanel() {
 
   const remove = async (id: string) => {
     try {
-      await fetch(`${getApiUrl()}/api/sessions/${id}`, { method: "DELETE" });
+      await deleteOwnSession();
       setSessions((s) => s.filter((x) => x.id !== id));
     } catch {}
   };
@@ -48,7 +46,7 @@ export default function SessionsPanel() {
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Users className="h-4 w-4 text-cyan-400" />
-          <h3 className="text-sm font-medium text-zinc-200">Sessões (multi-uso)</h3>
+          <h3 className="text-sm font-medium text-zinc-200">Minha sessão</h3>
           <Badge variant="outline">Fase 4</Badge>
         </div>
         <Button size="sm" variant="outline" onClick={load} disabled={loading}>
@@ -58,7 +56,7 @@ export default function SessionsPanel() {
       </div>
       {error && <p className="text-xs text-yellow-400/90 rounded-lg border border-yellow-500/20 bg-yellow-500/5 p-3">{error}</p>}
       {!error && sessions.length === 0 && !loading && (
-        <p className="text-xs text-zinc-500">Nenhuma sessão ainda. Processe um arquivo no Leitor Multimodal.</p>
+        <p className="text-xs text-zinc-500">Nenhuma sessão neste navegador. Processe um arquivo no Leitor Multimodal. Sessões são privadas: só este navegador, com o token de posse, acessa a sua; retenção de 30 dias.</p>
       )}
       <div className="space-y-2">
         {sessions.map((s, i) => (

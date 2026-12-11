@@ -4,6 +4,7 @@ export type FileType = "pdf" | "image" | "audio" | "text" | "unknown";
 
 export interface ProcessResult {
   sessionId: string;
+  sessionToken?: string;
   job: { id: string; filename: string; type: FileType; status: string; progress: number; result?: string; meta?: Record<string, unknown> };
   text: string;
   correctedText: string;
@@ -31,10 +32,31 @@ export interface HealthStatus {
 
 let sessionId: string | null =
   typeof localStorage !== "undefined" ? localStorage.getItem("neuro-session-id") : null;
+// Token de posse da sessão: prova de que a sessão é deste navegador.
+// Sem ele a API responde 404; nunca compartilhe este valor.
+let sessionToken: string | null =
+  typeof localStorage !== "undefined" ? localStorage.getItem("neuro-session-token") : null;
+
+function rememberSession(id: string, token?: string) {
+  sessionId = id;
+  localStorage.setItem("neuro-session-id", id);
+  if (token) {
+    sessionToken = token;
+    localStorage.setItem("neuro-session-token", token);
+  }
+}
+
+function forgetSession() {
+  sessionId = null;
+  sessionToken = null;
+  localStorage.removeItem("neuro-session-id");
+  localStorage.removeItem("neuro-session-token");
+}
 
 function headers(extra: Record<string, string> = {}) {
   const h: Record<string, string> = { ...extra };
   if (sessionId) h["X-Session-Id"] = sessionId;
+  if (sessionToken) h["X-Session-Token"] = sessionToken;
   return h;
 }
 
@@ -49,18 +71,48 @@ export async function checkHealth(): Promise<HealthStatus | null> {
 }
 
 export async function ensureSession(): Promise<string> {
-  if (sessionId) {
+  if (sessionId && sessionToken) {
     try {
-      const res = await fetch(`${API_URL}/api/sessions/${sessionId}`);
+      const res = await fetch(`${API_URL}/api/sessions/${sessionId}`, {
+        headers: headers(),
+      });
       if (res.ok) return sessionId;
+      forgetSession(); // expirada ou sem posse: nasce uma nova
     } catch {}
   }
   const res = await fetch(`${API_URL}/api/sessions`, { method: "POST" });
   if (!res.ok) throw new Error("Falha ao criar sessão");
   const data = await res.json();
-  sessionId = data.id;
-  localStorage.setItem("neuro-session-id", data.id);
+  rememberSession(data.id, data.sessionToken);
   return data.id;
+}
+
+export interface OwnSession {
+  id: string;
+  jobs?: { id: string; filename?: string; status?: string }[];
+  corrections?: unknown[];
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+// Só a própria sessão é visível — a listagem pública foi removida.
+export async function getOwnSession(): Promise<OwnSession | null> {
+  if (!sessionId || !sessionToken) return null;
+  const res = await fetch(`${API_URL}/api/sessions/${sessionId}`, {
+    headers: headers(),
+  });
+  if (!res.ok) return null;
+  return res.json();
+}
+
+export async function deleteOwnSession(): Promise<boolean> {
+  if (!sessionId || !sessionToken) return false;
+  const res = await fetch(`${API_URL}/api/sessions/${sessionId}`, {
+    method: "DELETE",
+    headers: headers(),
+  });
+  if (res.ok) forgetSession();
+  return res.ok;
 }
 
 export async function processFile(file: File): Promise<ProcessResult> {
@@ -73,10 +125,7 @@ export async function processFile(file: File): Promise<ProcessResult> {
     throw new Error(err.error || `Process failed: ${res.status}`);
   }
   const data: ProcessResult = await res.json();
-  if (data.sessionId) {
-    sessionId = data.sessionId;
-    localStorage.setItem("neuro-session-id", data.sessionId);
-  }
+  if (data.sessionId) rememberSession(data.sessionId, data.sessionToken);
   return data;
 }
 

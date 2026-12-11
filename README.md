@@ -30,6 +30,10 @@
 
 Deploy passo a passo: [docs/DEPLOY.md](./docs/DEPLOY.md) · Checklist: [CHECKLIST.md](./CHECKLIST.md) · Arquitetura: [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)
 
+## Privacidade e retenção
+
+O arquivo enviado é processado pela API (provedores locais na configuração atual) e o resultado fica guardado na sua sessão por até **30 dias**, quando é apagado automaticamente. Cada sessão só é acessível com o **token de posse** guardado no seu navegador — não há listagem pública de sessões — e você pode excluir a sua sessão a qualquer momento pelo painel "Minha sessão". Não envie dados pessoais sensíveis. OCR/ASR reais são fase futura; o resultado atual não é diagnóstico nem leitura clínica.
+
 ---
 
 ## O que é

@@ -6,9 +6,30 @@ const PORT = Number(process.env.PORT) || 3001;
 const HOST = process.env.HOST || "0.0.0.0";
 const isProd = process.env.NODE_ENV === "production";
 
-// Aceita lista separada por vírgula; em produção exige CORS_ORIGIN configurado
-const rawOrigins = process.env.CORS_ORIGIN || "http://localhost:5173";
+// CORS falhando fechado (Gate Aegis): em produção, CORS_ORIGIN é
+// obrigatório, sem curinga e só com origens válidas — sem isso a API
+// não sobe, em vez de aceitar qualquer origem com credenciais.
+const rawOrigins = process.env.CORS_ORIGIN || (isProd ? "" : "http://localhost:5173");
 const allowedOrigins = rawOrigins.split(",").map((s) => s.trim()).filter(Boolean);
+if (isProd) {
+  const invalid =
+    allowedOrigins.length === 0 ||
+    allowedOrigins.includes("*") ||
+    allowedOrigins.some((o) => {
+      try {
+        const u = new URL(o);
+        return u.protocol !== "https:" && u.hostname !== "localhost";
+      } catch {
+        return true;
+      }
+    });
+  if (invalid) {
+    console.error(
+      "[boot] CORS_ORIGIN ausente ou inválido em produção (curinga não é aceito). Encerrando sem subir."
+    );
+    process.exit(1);
+  }
+}
 
 const app = express();
 
@@ -17,7 +38,7 @@ app.use(
     origin(origin, cb) {
       // Requests sem Origin (curl, health checks, same-origin)
       if (!origin) return cb(null, true);
-      if (allowedOrigins.includes(origin) || allowedOrigins.includes("*")) {
+      if (allowedOrigins.includes(origin)) {
         return cb(null, true);
       }
       // Em dev libera qualquer localhost
@@ -42,8 +63,10 @@ app.get("/", (_req, res) => {
       health: "GET /api/health",
       process: "POST /api/process (multipart file)",
       correct: "POST /api/correct { text }",
-      sessions: "GET|POST /api/sessions",
+      sessions: "POST /api/sessions (token de posse); GET|DELETE /api/sessions/:id com X-Session-Token",
     },
+    privacy:
+      "Sessões guardam jobs/correções por até 30 dias (SESSION_RETENTION_DAYS) e só são acessíveis com o token de posse; exclua a qualquer momento com o token. Não envie dados pessoais sensíveis.",
   });
 });
 
@@ -51,8 +74,11 @@ app.use("/api", api);
 
 app.use((err, _req, res, _next) => {
   console.error(err);
-  const status = err.message?.startsWith("CORS") ? 403 : 500;
-  res.status(status).json({ error: err.message || "Internal error" });
+  const isCors = err.message?.startsWith("CORS");
+  // Erro genérico ao cliente; detalhe só no log.
+  res
+    .status(isCors ? 403 : 500)
+    .json({ error: isCors ? "Origem não permitida." : "Erro interno." });
 });
 
 app.listen(PORT, HOST, () => {
