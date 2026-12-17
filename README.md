@@ -8,8 +8,6 @@
 [![API](https://img.shields.io/badge/API-Render%20online-green?style=flat-square)](https://neuro-leitor.onrender.com/api/health)
 [![DcsProducer®](https://img.shields.io/badge/DcsProducer%C2%AE-Portfolio-gold?style=flat-square)](https://dcsproducer-hub.vercel.app/)
 
-![NeuroLeitor](./public/hero-neural.webp)
-
 ![UI live](./public/ui-live.png)
 
 > Demo da interface em produção — upload multimodal, navegação e **Sistema Online**.

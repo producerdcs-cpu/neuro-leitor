@@ -43,6 +43,55 @@ const metrics = [
 
 type ApiStatus = "verificando" | "online" | "offline";
 
+// Arte decorativa sem métricas: rede neural vetorial, sem números embutidos.
+function BioneuralArt({ className = "" }: { className?: string }) {
+  const nodes: Array<[number, number, number]> = [
+    [60, 90, 5], [150, 50, 4], [240, 110, 6], [330, 60, 4], [420, 100, 5],
+    [110, 160, 4], [210, 190, 5], [320, 170, 4], [430, 180, 6], [520, 90, 4],
+    [560, 170, 5], [480, 40, 3], [40, 180, 3], [600, 60, 3],
+  ];
+  const links: Array<[number, number]> = [
+    [0, 1], [1, 2], [2, 3], [3, 4], [4, 9], [9, 13], [0, 5], [5, 6],
+    [6, 7], [7, 8], [8, 10], [2, 6], [2, 7], [4, 8], [1, 11], [11, 9],
+    [5, 12], [6, 2], [7, 4],
+  ];
+  return (
+    <svg
+      viewBox="0 0 640 240"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+      className={className}
+    >
+      <defs>
+        <radialGradient id="bioneural-glow" cx="50%" cy="45%" r="75%">
+          <stop offset="0%" stopColor="#164e63" />
+          <stop offset="55%" stopColor="#1e1b4b" />
+          <stop offset="100%" stopColor="#000000" />
+        </radialGradient>
+      </defs>
+      <rect width="640" height="240" fill="url(#bioneural-glow)" />
+      {links.map(([a, b], i) => (
+        <line
+          key={i}
+          x1={nodes[a][0]} y1={nodes[a][1]}
+          x2={nodes[b][0]} y2={nodes[b][1]}
+          stroke={i % 3 === 0 ? "#a855f7" : "#22d3ee"}
+          strokeOpacity="0.35"
+          strokeWidth="1.2"
+        />
+      ))}
+      {nodes.map(([x, y, r], i) => (
+        <circle
+          key={i}
+          cx={x} cy={y} r={r}
+          fill={i % 4 === 0 ? "#c084fc" : "#67e8f9"}
+          fillOpacity="0.9"
+        />
+      ))}
+    </svg>
+  );
+}
+
 export default function DashboardPanel({ apiStatus = "verificando", providers }: { apiStatus?: ApiStatus; providers?: Record<string, string> }) {
   const systemStatus = [
     { name: "API (Render)", state: apiStatus },
@@ -53,11 +102,7 @@ export default function DashboardPanel({ apiStatus = "verificando", providers }:
   return (
     <div className="space-y-6">
       <div className="relative overflow-hidden rounded-2xl border border-cyan-500/20">
-        <img
-          src="/hero-neural.webp"
-          alt="Rede neural bioneural"
-          className="w-full h-48 sm:h-56 object-cover opacity-90"
-        />
+        <BioneuralArt className="w-full h-48 sm:h-56 opacity-90" />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
           <h2 className="text-xl sm:text-2xl font-bold text-white font-display tracking-wide">
@@ -114,11 +159,7 @@ export default function DashboardPanel({ apiStatus = "verificando", providers }:
         </div>
 
         <div className="card-glow overflow-hidden relative min-h-[200px]">
-          <img
-            src="/hero-neural.webp"
-            alt="Rede neural"
-            className="absolute inset-0 w-full h-full object-cover opacity-70"
-          />
+          <BioneuralArt className="absolute inset-0 w-full h-full opacity-70" />
           <div className="absolute inset-0 bg-gradient-to-br from-black/60 via-transparent to-purple-950/40" />
           <div className="absolute bottom-4 left-4 right-4">
             <div className="flex items-center gap-2 mb-1">
