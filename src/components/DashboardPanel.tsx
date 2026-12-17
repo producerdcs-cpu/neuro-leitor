@@ -8,13 +8,12 @@ import {
   Network,
   Layers,
 } from "lucide-react";
-import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 
 const metrics = [
   {
     label: "Fluxos de Dados Ativos",
-    value: "2.847",
+    value: "sem medição",
     icon: Activity,
     color: "text-cyan-400",
     border: "border-cyan-500/30",
@@ -28,29 +27,29 @@ const metrics = [
   },
   {
     label: "Utilização de Memória",
-    value: "64%",
+    value: "sem medição",
     icon: HardDrive,
     color: "text-purple-400",
     border: "border-purple-500/30",
   },
   {
     label: "Taxa de Aprendizado",
-    value: "+12,4%",
+    value: "sem medição",
     icon: TrendingUp,
     color: "text-green-400",
     border: "border-green-500/30",
   },
 ];
 
-const systemStatus = [
-  { name: "Núcleo Transformer", load: 98, color: "bg-cyan-500" },
-  { name: "Camada SNN", load: 94, color: "bg-blue-500" },
-  { name: "Módulo GNN", load: 87, color: "bg-yellow-500" },
-  { name: "Encoder Multimodal", load: 91, color: "bg-purple-500" },
-  { name: "Decoder / TTS", load: 72, color: "bg-green-500" },
-];
+type ApiStatus = "verificando" | "online" | "offline";
 
-export default function DashboardPanel() {
+export default function DashboardPanel({ apiStatus = "verificando", providers }: { apiStatus?: ApiStatus; providers?: Record<string, string> }) {
+  const systemStatus = [
+    { name: "API (Render)", state: apiStatus },
+    { name: "OCR", state: providers?.ocr || "—" },
+    { name: "ASR", state: providers?.asr || "—" },
+    { name: "Correção", state: providers?.correction || "—" },
+  ];
   return (
     <div className="space-y-6">
       <div className="relative overflow-hidden rounded-2xl border border-cyan-500/20">
@@ -69,9 +68,9 @@ export default function DashboardPanel() {
           </p>
         </div>
         <div className="absolute top-3 right-3">
-          <Badge variant="success" className="animate-pulse-neon gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
-            Sistema Online
+          <Badge variant={apiStatus === "online" ? "success" : "secondary"} className="gap-1.5">
+            <span className={`h-1.5 w-1.5 rounded-full ${apiStatus === "online" ? "bg-green-400" : apiStatus === "verificando" ? "bg-yellow-400 animate-pulse" : "bg-zinc-500"}`} />
+            {apiStatus === "online" ? "API online" : apiStatus === "verificando" ? "Verificando API…" : "API offline"}
           </Badge>
         </div>
       </div>
@@ -106,23 +105,9 @@ export default function DashboardPanel() {
           </div>
           <div className="space-y-3">
             {systemStatus.map((s) => (
-              <div key={s.name} className="space-y-1">
-                <div className="flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className={`h-1.5 w-1.5 rounded-full ${
-                        s.load >= 90
-                          ? "bg-green-400"
-                          : s.load >= 80
-                          ? "bg-yellow-400"
-                          : "bg-zinc-500"
-                      }`}
-                    />
-                    <span className="text-zinc-400">{s.name}</span>
-                  </div>
-                  <span className="text-cyan-400 font-mono">{s.load}%</span>
-                </div>
-                <Progress value={s.load} />
+              <div key={s.name} className="flex items-center justify-between text-xs">
+                <span className="text-zinc-400">{s.name}</span>
+                <span className="text-cyan-400 font-mono">{s.state}</span>
               </div>
             ))}
           </div>

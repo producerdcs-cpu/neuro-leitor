@@ -62,7 +62,7 @@ function headers(extra: Record<string, string> = {}) {
 
 export async function checkHealth(): Promise<HealthStatus | null> {
   try {
-    const res = await fetch(`${API_URL}/api/health`, { signal: AbortSignal.timeout(3000) });
+    const res = await fetch(`${API_URL}/api/health`, { signal: AbortSignal.timeout(45000) });
     if (!res.ok) return null;
     return res.json();
   } catch {

@@ -22,10 +22,12 @@ export function useApiHealth(pollMs = 15000) {
     };
   }, [pollMs]);
 
+  const status: "verificando" | "online" | "offline" = loading ? "verificando" : health?.ok ? "online" : "offline";
   return {
     health,
     loading,
-    online: !!health?.ok,
+    status,
+    online: status === "online",
     providers: health?.providers,
   };
 }

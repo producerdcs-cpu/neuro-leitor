@@ -48,7 +48,7 @@ const tabs: {
 
 export default function Index() {
   const [active, setActive] = useState("dashboard");
-  const { online, providers, loading: apiLoading } = useApiHealth();
+  const { online, providers, status: apiStatus } = useApiHealth();
 
   return (
     <div className="min-h-dvh flex flex-col">
@@ -66,7 +66,7 @@ export default function Index() {
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <div className={`hidden sm:flex items-center gap-1.5 text-[10px] sm:text-xs ${online ? "text-green-400" : "text-yellow-400"}`}>
               <span className={`h-1.5 w-1.5 rounded-full ${online ? "bg-green-400 animate-pulse" : "bg-yellow-400"}`} />
-              <span className="hidden md:inline">{apiLoading ? "API…" : online ? `API · ${providers?.ocr || "local"}` : "Offline"}</span>
+              <span className="hidden md:inline">{apiStatus === "verificando" ? "API verificando…" : online ? `API online · ${providers?.ocr || "local"}` : "API offline"}</span>
             </div>
             <a href="https://github.com/producerdcs-cpu/neuro-leitor" target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-cyan-300 p-1" aria-label="GitHub">
               <Github className="h-4 w-4" />
@@ -92,7 +92,7 @@ export default function Index() {
               {active === tab.value && (
                 <motion.div key={tab.value} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
                   {tab.eager ? (
-                    <tab.component />
+                    <DashboardPanel apiStatus={apiStatus} providers={providers} />
                   ) : (
                     <Suspense fallback={<TabFallback />}>
                       <tab.component />
