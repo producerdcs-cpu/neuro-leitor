@@ -1,6 +1,6 @@
 {
   "name": "neuro-leitor-server",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,9 +13,7 @@
   "dependencies": {
     "cors": "^2.8.5",
     "express": "^4.21.2",
-    "multer": "^2.0.1"
-  },
-  "optionalDependencies": {
+    "multer": "^2.0.1",
     "tesseract.js": "^5.1.1"
   }
 }
